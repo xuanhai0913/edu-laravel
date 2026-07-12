@@ -41,7 +41,7 @@ class SubmissionController extends Controller
         if ($assignment->due_at && now()->greaterThan($assignment->due_at)) {
             return back()
                 ->withInput()
-                ->withErrors(['content' => 'Bai tap da qua han nop.']);
+                ->withErrors(['content' => 'Bài tập đã quá hạn nộp.']);
         }
 
         Submission::updateOrCreate(
@@ -60,7 +60,7 @@ class SubmissionController extends Controller
 
         return redirect()
             ->route('courses.show', $assignment->course)
-            ->with('status', 'Da nop bai thanh cong.');
+            ->with('status', 'Đã nộp bài thành công.');
     }
 
     public function edit(Submission $submission): View
@@ -82,7 +82,7 @@ class SubmissionController extends Controller
 
         return redirect()
             ->route('assignments.submissions.index', $submission->assignment)
-            ->with('status', 'Da cham diem bai nop.');
+            ->with('status', 'Đã chấm điểm bài nộp.');
     }
 
     private function ensureStudentCanSubmit(Assignment $assignment): void

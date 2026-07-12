@@ -45,7 +45,7 @@ class CourseController extends Controller
 
         return redirect()
             ->route('courses.show', $course)
-            ->with('status', 'Da tao khoa hoc moi.');
+            ->with('status', 'Đã tạo khóa học mới.');
     }
 
     public function show(Course $course): View
@@ -95,7 +95,7 @@ class CourseController extends Controller
 
         return redirect()
             ->route('courses.show', $course)
-            ->with('status', 'Da cap nhat khoa hoc.');
+            ->with('status', 'Đã cập nhật khóa học.');
     }
 
     public function destroy(Course $course): RedirectResponse
@@ -106,7 +106,7 @@ class CourseController extends Controller
 
         return redirect()
             ->route('courses.index')
-            ->with('status', 'Da xoa khoa hoc.');
+            ->with('status', 'Đã xóa khóa học.');
     }
 
     private function authorizeTeacherCourse(Course $course): void

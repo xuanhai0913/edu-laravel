@@ -3,36 +3,42 @@
 @section('content')
     <section class="page-head">
         <div>
-            <p class="eyebrow">{{ auth()->user()->isTeacher() ? 'Quan ly' : 'Kham pha' }}</p>
-            <h1>Khoa hoc</h1>
-            <p class="lede">{{ auth()->user()->isTeacher() ? 'Tao va cap nhat khoa hoc, bai hoc, bai tap trong lop.' : 'Chon khoa hoc da mo va theo doi tien do nop bai.' }}</p>
+            <p class="eyebrow">{{ auth()->user()->isTeacher() ? 'Quản lý' : 'Khám phá' }}</p>
+            <h1>Khóa học</h1>
+            <p class="lede">{{ auth()->user()->isTeacher() ? 'Tạo và cập nhật khóa học, bài học, bài tập trong lớp.' : 'Chọn khóa học đã mở và theo dõi tiến độ nộp bài.' }}</p>
         </div>
         @if (auth()->user()->isTeacher())
-            <a class="btn btn-primary" href="{{ route('courses.create') }}">Tao khoa hoc</a>
+            <a class="btn btn-primary" href="{{ route('courses.create') }}">Tạo khóa học</a>
         @endif
     </section>
 
     <section class="grid">
         @forelse ($courses as $course)
-            <article class="card">
-                <div class="list-row" style="border-top: 0; padding-top: 0;">
-                    <div>
-                        <span class="badge {{ $course->status === 'published' ? 'green' : 'gray' }}">{{ $course->status === 'published' ? 'Dang mo' : 'Ban nhap' }}</span>
-                        <h2 style="margin-top: 12px;">{{ $course->title }}</h2>
+            <article class="card course-card">
+                <div class="course-row">
+                    <div class="course-main">
+                        <div class="course-status-line">
+                            <span class="badge {{ $course->status === 'published' ? 'green' : 'gray' }}">{{ $course->status === 'published' ? 'Đang mở' : 'Bản nháp' }}</span>
+                            @if (auth()->user()->isStudent() && in_array($course->id, $enrolledCourseIds, true))
+                                <span class="badge green">Đã tham gia</span>
+                            @endif
+                        </div>
+                        <h2>{{ $course->title }}</h2>
                         <p class="muted">{{ $course->code }} - {{ $course->description }}</p>
-                        <p class="muted">{{ $course->lessons_count }} bai hoc - {{ $course->assignments_count }} bai tap - {{ $course->enrollments_count }} hoc vien</p>
+                        <div class="course-meta">
+                            <span>{{ $course->lessons_count }} bài học</span>
+                            <span>{{ $course->assignments_count }} bài tập</span>
+                            <span>{{ $course->enrollments_count }} học viên</span>
+                        </div>
                     </div>
 
-                    <div class="actions">
-                        @if (auth()->user()->isStudent() && in_array($course->id, $enrolledCourseIds, true))
-                            <span class="badge green">Da tham gia</span>
-                        @endif
-                        <a class="btn btn-secondary" href="{{ route('courses.show', $course) }}">Mo khoa hoc</a>
+                    <div class="actions end">
+                        <a class="btn btn-secondary" href="{{ route('courses.show', $course) }}">Mở khóa học</a>
                     </div>
                 </div>
             </article>
         @empty
-            <div class="empty">Chua co khoa hoc nao.</div>
+            <div class="empty">Chưa có khóa học nào.</div>
         @endforelse
     </section>
 

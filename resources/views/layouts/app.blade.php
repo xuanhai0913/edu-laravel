@@ -11,17 +11,20 @@
         <div class="topbar-inner">
             <a class="brand" href="{{ auth()->check() ? route('dashboard') : route('login') }}">
                 <span class="brand-mark">ED</span>
-                <span>EduSubmit</span>
+                <span class="brand-copy">
+                    <span class="brand-name">EduSubmit</span>
+                    <span class="brand-subtitle">Mini LMS</span>
+                </span>
             </a>
 
             @auth
                 <nav class="nav">
-                    <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
-                    <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}" href="{{ route('courses.index') }}">Khoa hoc</a>
-                    <span class="user-pill">{{ auth()->user()->name }} - {{ auth()->user()->role === 'teacher' ? 'Giao vien' : 'Hoc vien' }}</span>
+                    <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Tổng quan</a>
+                    <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}" href="{{ route('courses.index') }}">Khóa học</a>
+                    <span class="user-pill">{{ auth()->user()->name }} - {{ auth()->user()->role === 'teacher' ? 'Giáo viên' : 'Học viên' }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button class="btn btn-secondary" type="submit">Dang xuat</button>
+                        <button class="btn btn-secondary" type="submit">Đăng xuất</button>
                     </form>
                 </nav>
             @endauth
@@ -35,7 +38,7 @@
 
         @if ($errors->any())
             <div class="error-box">
-                <strong>Can kiem tra lai du lieu:</strong>
+                <strong>Cần kiểm tra lại dữ liệu:</strong>
                 <ul>
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>

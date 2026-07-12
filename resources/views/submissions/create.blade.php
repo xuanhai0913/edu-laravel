@@ -6,15 +6,15 @@
             <p class="eyebrow">{{ $assignment->course->code }}</p>
             <h1>{{ $assignment->title }}</h1>
             <p class="lede">{{ $assignment->instructions }}</p>
-            <p class="muted">Diem toi da {{ $assignment->max_score }} @if($assignment->due_at) - Han {{ $assignment->due_at->format('d/m/Y H:i') }} @endif</p>
+            <p class="muted">Điểm tối đa {{ $assignment->max_score }} @if($assignment->due_at) - Hạn {{ $assignment->due_at->format('d/m/Y H:i') }} @endif</p>
         </div>
-        <a class="btn btn-secondary" href="{{ route('courses.show', $assignment->course) }}">Quay lai</a>
+        <a class="btn btn-secondary" href="{{ route('courses.show', $assignment->course) }}">Quay lại</a>
     </section>
 
     @if ($submission?->status === 'graded')
         <article class="card" style="margin-bottom: 18px;">
-            <h2>Ket qua</h2>
-            <p class="muted">Diem: {{ $submission->score }}/{{ $assignment->max_score }}</p>
+            <h2>Kết quả</h2>
+            <p class="muted">Điểm: {{ $submission->score }}/{{ $assignment->max_score }}</p>
             <p>{{ $submission->feedback }}</p>
         </article>
     @endif
@@ -23,12 +23,12 @@
         @csrf
 
         <div class="field">
-            <label for="content">Bai lam</label>
+            <label for="content">Bài làm</label>
             <textarea id="content" class="textarea" name="content" required>{{ old('content', $submission?->content) }}</textarea>
         </div>
 
         <div class="actions">
-            <button class="btn btn-primary" type="submit">{{ $submission ? 'Cap nhat bai nop' : 'Nop bai' }}</button>
+            <button class="btn btn-primary" type="submit">{{ $submission ? 'Cập nhật bài nộp' : 'Nộp bài' }}</button>
         </div>
     </form>
 @endsection

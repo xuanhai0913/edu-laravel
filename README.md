@@ -1,17 +1,18 @@
 # EduSubmit Laravel
 
-Mini backend project trong linh vuc giao duc, xay dung bang Laravel, MySQL va Blade Templates theo mo hinh MVC.
+EduSubmit là mini backend project trong lĩnh vực giáo dục, xây dựng bằng Laravel, MySQL và Blade Templates theo mô hình MVC. Ứng dụng mô phỏng một LMS nhỏ để giáo viên quản lý khóa học, giao bài, nhận bài nộp và chấm điểm; học viên có thể tham gia khóa học, xem nội dung và nộp bài trực tuyến.
 
-## Chuc nang chinh
+## Chức Năng Chính
 
-- Dang nhap/dang xuat bang session Laravel.
-- Phan quyen `teacher` va `student`.
-- Giao vien tao/sua/xoa khoa hoc, bai hoc, bai tap.
-- Hoc vien xem khoa hoc da mo, tham gia khoa hoc va nop bai.
-- Giao vien xem danh sach bai nop, cham diem va ghi feedback.
-- Seed san du lieu demo de kiem tra workflow.
+- Đăng nhập, đăng xuất bằng session authentication của Laravel.
+- Phân quyền `teacher` và `student` bằng middleware riêng.
+- Giáo viên tạo, sửa, xóa khóa học, bài học và bài tập.
+- Học viên xem khóa học đang mở, tham gia khóa học và nộp bài.
+- Giáo viên xem danh sách bài nộp, chấm điểm và ghi phản hồi.
+- Dashboard riêng cho giáo viên và học viên với số liệu tổng quan.
+- Seed sẵn dữ liệu demo để kiểm tra workflow end-to-end.
 
-## Tech stack
+## Tech Stack
 
 - Laravel 13.x
 - PHP 8.3+
@@ -20,29 +21,29 @@ Mini backend project trong linh vuc giao duc, xay dung bang Laravel, MySQL va Bl
 - Vite + Tailwind CSS
 - PHPUnit
 
-## Cau truc MVC
+## Kiến Trúc MVC
 
 - Models: `User`, `Course`, `Enrollment`, `Lesson`, `Assignment`, `Submission`
 - Controllers: `AuthController`, `DashboardController`, `CourseController`, `LessonController`, `AssignmentController`, `EnrollmentController`, `SubmissionController`
-- Form Requests: validation rieng cho course, lesson, assignment, submission va grading
-- Views: `resources/views` theo tung module
-- Database migrations: `database/migrations`
-- Seeders: `database/seeders/DatabaseSeeder.php`
+- Form Requests: validation riêng cho course, lesson, assignment, submission và grading
+- Views: Blade views trong `resources/views`, chia theo từng module nghiệp vụ
+- Database: migration files trong `database/migrations`
+- Seeders: dữ liệu demo trong `database/seeders/DatabaseSeeder.php`
 
 ## Database
 
-Cac bang chinh:
+Các bảng chính:
 
-- `users`: tai khoan va role
-- `courses`: khoa hoc, thuoc ve giao vien
-- `enrollments`: hoc vien tham gia khoa hoc
-- `lessons`: bai hoc trong khoa hoc
-- `assignments`: bai tap trong khoa hoc
-- `submissions`: bai nop cua hoc vien
+- `users`: tài khoản, mật khẩu hash và vai trò người dùng
+- `courses`: khóa học thuộc về giáo viên
+- `enrollments`: quan hệ học viên tham gia khóa học
+- `lessons`: bài học trong khóa học
+- `assignments`: bài tập trong khóa học
+- `submissions`: bài nộp của học viên, điểm và phản hồi
 
-Quan he duoc rang buoc bang foreign keys, unique constraints va indexes trong migration files.
+Quan hệ được ràng buộc bằng foreign keys, unique constraints và indexes trong migration files để có thể rebuild database ổn định bằng migration.
 
-## Cai dat local
+## Cài Đặt Local
 
 ```bash
 composer install
@@ -51,13 +52,13 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Tao database MySQL:
+Tạo database MySQL:
 
 ```bash
 mysql -u root -h 127.0.0.1 -e "CREATE DATABASE IF NOT EXISTS edusubmit_laravel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 ```
 
-Kiem tra `.env`:
+Kiểm tra cấu hình database trong `.env`:
 
 ```env
 DB_CONNECTION=mysql
@@ -68,7 +69,7 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Chay migration va seed:
+Chạy migration và seed dữ liệu demo:
 
 ```bash
 php artisan migrate --seed
@@ -80,33 +81,33 @@ Build frontend assets:
 npm run build
 ```
 
-Chay server:
+Chạy server:
 
 ```bash
 php artisan serve
 ```
 
-Mo app tai:
+Mở ứng dụng tại:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-## Tai khoan demo
+## Tài Khoản Demo
 
 ```text
-Teacher: teacher@example.com / password
-Student: student@example.com / password
+Giáo viên: teacher@example.com / password
+Học viên:   student@example.com / password
 ```
 
-## Kiem thu
+## Kiểm Thử
 
 ```bash
 php artisan test
 ```
 
-## Ghi chu
+## Ghi Chú
 
-- `.env`, `vendor`, `node_modules` khong duoc commit.
-- Database structure nam trong migration files de co the rebuild bang `php artisan migrate:fresh --seed`.
-- App dung Blade server-rendered, khong phai SPA.
+- `.env`, `vendor`, `node_modules` và các file build/runtime cục bộ không được commit.
+- Database structure nằm trong migration files, có thể rebuild bằng `php artisan migrate:fresh --seed`.
+- Ứng dụng render bằng Blade phía server, không phải SPA.

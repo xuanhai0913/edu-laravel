@@ -27,7 +27,7 @@ class AuthController extends Controller
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             return back()
-                ->withErrors(['email' => 'Email hoac mat khau khong dung.'])
+                ->withErrors(['email' => 'Email hoặc mật khẩu không đúng.'])
                 ->onlyInput('email');
         }
 
@@ -43,6 +43,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('status', 'Da dang xuat thanh cong.');
+        return redirect()->route('login')->with('status', 'Đã đăng xuất thành công.');
     }
 }

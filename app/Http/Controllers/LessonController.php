@@ -22,7 +22,7 @@ class LessonController extends Controller
 
         return redirect()
             ->route('courses.show', $course)
-            ->with('status', 'Da them bai hoc.');
+            ->with('status', 'Đã thêm bài học.');
     }
 
     public function edit(Course $course, Lesson $lesson): View
@@ -40,7 +40,7 @@ class LessonController extends Controller
 
         return redirect()
             ->route('courses.show', $course)
-            ->with('status', 'Da cap nhat bai hoc.');
+            ->with('status', 'Đã cập nhật bài học.');
     }
 
     public function destroy(Course $course, Lesson $lesson): RedirectResponse
@@ -50,7 +50,7 @@ class LessonController extends Controller
 
         return redirect()
             ->route('courses.show', $course)
-            ->with('status', 'Da xoa bai hoc.');
+            ->with('status', 'Đã xóa bài học.');
     }
 
     private function ensureLessonBelongsToCourse(Course $course, Lesson $lesson): void

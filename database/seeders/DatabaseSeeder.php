@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
         $teacher = User::updateOrCreate(
             ['email' => 'teacher@example.com'],
             [
-                'name' => 'Co Minh Anh',
+                'name' => 'Thầy Giáo Nguyễn Xuân Hải',
                 'password' => 'password',
                 'role' => 'teacher',
             ]
@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
         $student = User::updateOrCreate(
             ['email' => 'student@example.com'],
             [
-                'name' => 'Nguyen Van Hoc',
+                'name' => 'Nguyễn Văn Học',
                 'password' => 'password',
                 'role' => 'student',
             ]
@@ -42,8 +42,8 @@ class DatabaseSeeder extends Seeder
             ['code' => 'WEB101'],
             [
                 'teacher_id' => $teacher->id,
-                'title' => 'Lap trinh Web co ban',
-                'description' => 'Khoa hoc nhap mon HTML, CSS, PHP va cach xay dung ung dung web theo mo hinh MVC.',
+                'title' => 'Lập trình Web cơ bản',
+                'description' => 'Khóa học nhập môn HTML, CSS, PHP và cách xây dựng ứng dụng web theo mô hình MVC.',
                 'status' => 'published',
             ]
         );
@@ -52,8 +52,8 @@ class DatabaseSeeder extends Seeder
             ['code' => 'DB202'],
             [
                 'teacher_id' => $teacher->id,
-                'title' => 'Thiet ke co so du lieu',
-                'description' => 'Thuc hanh thiet ke bang, khoa ngoai, rang buoc va truy van SQL cho ung dung giao duc.',
+                'title' => 'Thiết kế cơ sở dữ liệu',
+                'description' => 'Thực hành thiết kế bảng, khóa ngoại, ràng buộc và truy vấn SQL cho ứng dụng giáo dục.',
                 'status' => 'draft',
             ]
         );
@@ -73,7 +73,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'title' => 'MVC trong Laravel',
-                'content' => 'Model xu ly du lieu, View hien thi bang Blade, Controller dieu phoi request va tra response.',
+                'content' => 'Model xử lý dữ liệu, View hiển thị bằng Blade, Controller điều phối request và trả response.',
                 'is_published' => true,
             ]
         );
@@ -85,7 +85,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'title' => 'Eloquent Relationships',
-                'content' => 'Thuc hanh hasMany, belongsTo va belongsToMany de mo ta quan he giua khoa hoc, hoc vien va bai nop.',
+                'content' => 'Thực hành hasMany, belongsTo và belongsToMany để mô tả quan hệ giữa khóa học, học viên và bài nộp.',
                 'is_published' => true,
             ]
         );
@@ -93,10 +93,10 @@ class DatabaseSeeder extends Seeder
         $assignment = Assignment::updateOrCreate(
             [
                 'course_id' => $course->id,
-                'title' => 'Xay dung trang danh sach khoa hoc',
+                'title' => 'Xây dựng trang danh sách khóa học',
             ],
             [
-                'instructions' => 'Tao route, controller action va Blade view hien thi danh sach khoa hoc kem trang thai dang ky.',
+                'instructions' => 'Tạo route, controller action và Blade view hiển thị danh sách khóa học kèm trạng thái đăng ký.',
                 'due_at' => now()->addWeek(),
                 'max_score' => 10,
                 'status' => 'published',
@@ -106,10 +106,10 @@ class DatabaseSeeder extends Seeder
         Assignment::updateOrCreate(
             [
                 'course_id' => $course->id,
-                'title' => 'Phan tich migration',
+                'title' => 'Phân tích migration',
             ],
             [
-                'instructions' => 'Giai thich vi sao can foreign key, unique constraint va index trong he thong LMS nho.',
+                'instructions' => 'Giải thích vì sao cần foreign key, unique constraint và index trong hệ thống LMS nhỏ.',
                 'due_at' => now()->addWeeks(2),
                 'max_score' => 10,
                 'status' => 'published',
@@ -122,10 +122,10 @@ class DatabaseSeeder extends Seeder
                 'student_id' => $student->id,
             ],
             [
-                'content' => 'Em da tao route courses.index, dung CourseController de lay du lieu va Blade de render bang danh sach khoa hoc.',
+                'content' => 'Em đã tạo route courses.index, dùng CourseController để lấy dữ liệu và Blade để render bảng danh sách khóa học.',
                 'submitted_at' => now()->subDay(),
                 'score' => 8,
-                'feedback' => 'Bai lam dung workflow. Can bo sung validation va empty state ro hon.',
+                'feedback' => 'Bài làm đúng workflow. Cần bổ sung validation và empty state rõ hơn.',
                 'status' => 'graded',
             ]
         );

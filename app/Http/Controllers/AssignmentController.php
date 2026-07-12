@@ -22,7 +22,7 @@ class AssignmentController extends Controller
 
         return redirect()
             ->route('courses.show', $course)
-            ->with('status', 'Da tao bai tap.');
+            ->with('status', 'Đã tạo bài tập.');
     }
 
     public function edit(Course $course, Assignment $assignment): View
@@ -40,7 +40,7 @@ class AssignmentController extends Controller
 
         return redirect()
             ->route('courses.show', $course)
-            ->with('status', 'Da cap nhat bai tap.');
+            ->with('status', 'Đã cập nhật bài tập.');
     }
 
     public function destroy(Course $course, Assignment $assignment): RedirectResponse
@@ -50,7 +50,7 @@ class AssignmentController extends Controller
 
         return redirect()
             ->route('courses.show', $course)
-            ->with('status', 'Da xoa bai tap.');
+            ->with('status', 'Đã xóa bài tập.');
     }
 
     private function ensureAssignmentBelongsToCourse(Course $course, Assignment $assignment): void

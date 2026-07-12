@@ -22,6 +22,6 @@ class EnrollmentController extends Controller
 
         return redirect()
             ->route('courses.show', $course)
-            ->with('status', 'Ban da tham gia khoa hoc.');
+            ->with('status', 'Bạn đã tham gia khóa học.');
     }
 }
