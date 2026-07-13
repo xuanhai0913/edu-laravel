@@ -18,7 +18,7 @@ class EnsureUserRole
         $user = $request->user();
 
         if (! $user || ! in_array($user->role, $roles, true)) {
-            abort(403, 'Ban khong co quyen thuc hien thao tac nay.');
+            abort(403, 'Bạn không có quyền thực hiện thao tác này.');
         }
 
         return $next($request);
